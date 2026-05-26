@@ -45,15 +45,15 @@ that models a physical system with timer-based events.
 ## Changelog
 
 - 27.05.2026 - 1
-  - Update README. Add formal sections.
-  - Add Mealy finite state machine implementation.
-  - Add eDSL transition system.
-  - Add traffic light controller example.
-  - Add unit tests for lab 3.
-  - Add Hypothesis property-based tests.
-  - Update README for lab 3.
+   - Update README. Add formal sections.
+   - Add Mealy finite state machine implementation.
+   - Add eDSL transition system.
+   - Add traffic light controller example.
+   - Add unit tests for lab 3.
+   - Add Hypothesis property-based tests.
+   - Update README for lab 3.
 - 26.05.2026 - 0
-  - Initial
+   - Initial
 
 ## Design notes
 
@@ -90,4 +90,3 @@ that models a physical system with timer-based events.
 - Property-based testing:
   Hypothesis is used to verify FSM behavior under multiple generated
   input sequences and validate computational process properties.
-
