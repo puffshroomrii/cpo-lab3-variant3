@@ -4,11 +4,14 @@ import logging
 from dataclasses import dataclass
 from functools import wraps
 from typing import Callable, Dict, Generic, Iterable, List, Tuple, TypeVar
+from typing import ParamSpec
 
 
 State = TypeVar("State")
 Event = TypeVar("Event")
 Output = TypeVar("Output")
+Return = TypeVar("Return")
+Params = ParamSpec("Params")
 
 logger = logging.getLogger(__name__)
 logging.basicConfig(level=logging.INFO)
@@ -30,9 +33,11 @@ class TraceRecord(Generic[State, Event, Output]):
     output: Output
 
 
-def validate_not_none(func: Callable[..., object]) -> Callable[..., object]:
+def validate_not_none(
+    func: Callable[Params, Return],
+) -> Callable[Params, Return]:
     @wraps(func)
-    def wrapper(*args: object, **kwargs: object) -> object:
+    def wrapper(*args: Params.args, **kwargs: Params.kwargs) -> Return:
         for value in args[1:]:
             if value is None:
                 raise ValueError("FSM values must not be None")
@@ -66,7 +71,7 @@ class MealyMachine(Generic[State, Event, Output]):
         event: Event,
         target: State,
         output: Output,
-    ) -> "MealyMachine[State, Event, Output]":
+    ) -> MealyMachine[State, Event, Output]:
         key = (source, event)
 
         if key in self._transitions:

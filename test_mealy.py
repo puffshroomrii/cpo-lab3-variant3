@@ -1,3 +1,5 @@
+from typing import Any
+
 import pytest
 from hypothesis import given
 from hypothesis import strategies as st
@@ -54,14 +56,15 @@ def test_unknown_transition_is_error() -> None:
 
 def test_none_initial_state_is_error() -> None:
     with pytest.raises(ValueError):
-        MealyMachine(None)
+        MealyMachine[Any, str, str](None)
 
 
 def test_none_transition_value_is_error() -> None:
-    machine = MealyMachine[str, str, str]("A")
+    machine = MealyMachine[str, Any, str]("A")
+    bad_event: Any = None
 
     with pytest.raises(ValueError):
-        machine.transition("A", None, "B", "out")
+        machine.transition("A", bad_event, "B", "out")
 
 
 def test_reset() -> None:
